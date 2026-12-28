@@ -94,13 +94,32 @@ def test_money_is_exact(shop: Connection[Any]) -> None:
         assert data_type in {"decimal", "bigint", "int"}, f"{table}.{column} is {data_type}"
 
 
-def test_accent_insensitive_search_and_check_constraint(shop: Connection[Any]) -> None:
+def test_vietnamese_order_and_tone_insensitive_search(shop: Connection[Any]) -> None:
+    with shop.cursor() as cur:
+        cur.executemany(
+            "INSERT INTO customers (email, full_name) VALUES (%s, %s)",
+            [
+                ("an@example.com", "Nguyễn Văn An"),
+                ("dung@example.com", "Dũng"),
+                ("dao@example.com", "Đào"),
+            ],
+        )
+        # Tone marks are ignored, case too ...
+        cur.execute("SELECT COUNT(*) FROM customers WHERE full_name = 'NGUYÊN VĂN AN'")
+        assert cur.fetchone() == (1,)
+        # ... while Đ is its own letter after D in the Vietnamese alphabet.
+        cur.execute(
+            "SELECT full_name FROM customers WHERE email IN ('dung@example.com', "
+            "'dao@example.com') ORDER BY full_name"
+        )
+        assert [r[0] for r in cur.fetchall()] == ["Dũng", "Đào"]
+
+
+def test_check_constraint_on_quantity(shop: Connection[Any]) -> None:
     with shop.cursor() as cur:
         cur.execute(
             "INSERT INTO customers (email, full_name) VALUES ('an@example.com', 'Nguyễn Văn An')"
         )
-        cur.execute("SELECT COUNT(*) FROM customers WHERE full_name = 'nguyen van an'")
-        assert cur.fetchone() == (1,)
         cur.execute("INSERT INTO products (sku, name, price_vnd) VALUES ('CF-1', 'Cà phê', 45000)")
         product_id = cur.lastrowid
         customer = scalar(shop, "SELECT id FROM customers WHERE email = 'an@example.com'")

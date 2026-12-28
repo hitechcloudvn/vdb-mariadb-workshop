@@ -109,7 +109,8 @@ GRANT SELECT, SHOW VIEW ON startup.* TO 'mcp_reader'@'%';
 - Give a clear **specification**: tables, keys, constraints, collation
 - Ask the agent to **propose DDL first**, not to run it
 - Review: money types (`DECIMAL`, never `FLOAT`), foreign keys, `ON DELETE`, indexes
-- `utf8mb4_uca1400_vietnamese_ai_ci`: `nguyen van an` = `Nguyễn Văn An`
+- `utf8mb4_uca1400_vietnamese_ai_ci`: Vietnamese alphabet order, tones ignored (`nguyên` = `Nguyễn`)
+- Fully mark-free search (`pho` = `phở`): `utf8mb4_uca1400_ai_ci`
 - The automated checker is the referee
 
 → `labs/02-schema-design`
