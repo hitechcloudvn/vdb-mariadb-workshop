@@ -1,0 +1,46 @@
+# Workshop databases (local, disposable). Set LAB_ROOT_PASSWORD in .env first.
+#   docker compose up -d --wait                      # labs 1, 2, 3, 6 (MariaDB 11.4 by default)
+#   docker compose --profile lab4 up -d --wait       # + MariaDB 11.8 for MariaDB Vector
+#   docker compose --profile lab5 up -d --wait       # + a replica for lab 5
+# MARIADB_VERSION switches the main/replica image (10.11, 11.4, 11.8 — the LTS lines offered by vDB MariaDB).
+name: mdb-workshop
+
+services:
+  db:
+    image: mariadb:${MARIADB_VERSION:-11.4}
+    container_name: mdbw-db
+    hostname: primary
+    command:
+      - --server-id=1
+      - --log-bin=primary-bin
+      - --binlog-format=ROW
+    environment:
+      MARIADB_ROOT_PASSWORD: ${LAB_ROOT_PASSWORD:?set LAB_ROOT_PASSWORD}
+    ports: ["127.0.0.1:3306:3306"]
+    healthcheck: &health
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  replica:
+    profiles: ["lab5"]
+    image: mariadb:${MARIADB_VERSION:-11.4}
+    container_name: mdbw-replica
+    command:
+      - --server-id=2
+      - --read-only=1
+      - --relay-log=replica-relay
+    environment:
+      MARIADB_ROOT_PASSWORD: ${LAB_ROOT_PASSWORD:?set LAB_ROOT_PASSWORD}
+    ports: ["127.0.0.1:3307:3306"]
+    healthcheck: *health
+
+  vector:
+    profiles: ["lab4"]
+    image: mariadb:11.8
+    container_name: mdbw-vector
+    environment:
+      MARIADB_ROOT_PASSWORD: ${LAB_ROOT_PASSWORD:?set LAB_ROOT_PASSWORD}
+    ports: ["127.0.0.1:3308:3306"]
+    healthcheck: *health

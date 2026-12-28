@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff -r requirements.txt
+      - run: ruff check labs
+      - run: ruff format --check labs
+      - run: shellcheck scripts/*.sh labs/*/check.sh
+      - run: docker compose config --quiet
+        env:
+          LAB_ROOT_PASSWORD: ci-root-pw
+
+  labs:
+    name: lab ${{ matrix.lab }} on MariaDB ${{ matrix.mariadb }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: ["01", "02", "03", "05", "06"]
+        mariadb: ["10.11", "11.4", "11.8"]
+        include:
+          - lab: "04"
+            mariadb: "11.8"
+    env:
+      MARIADB_VERSION: ${{ matrix.mariadb }}
+      LAB_ROOT_PASSWORD: ci-root-pw
+      LAB_MCP_PASSWORD: ci-mcp-pw
+      LAB_REPL_PASSWORD: ci-repl-pw
+      COMPOSE_PROFILES: ${{ matrix.lab == '04' && 'lab4' || (matrix.lab == '05' && 'lab5' || '') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: docker compose up -d --wait
+      - name: Seed, prove the checker fails, apply the reference solution, check
+        run: scripts/run-lab.sh ${{ matrix.lab }}
+      - if: failure()
+        run: docker compose logs
+
+  slides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build HTML and PDF with marp-cli
+        run: scripts/build-slides.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slides
+          path: dist/
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+      - run: ./gitleaks git --no-banner --redact -v .
+
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Forbidden strings
+        run: |
+          if git grep -nIiE 'REDACTED' -- ':!.github/workflows/ci.yml'; then
+            echo "::error::forbidden string found"; exit 1
+          fi
