@@ -56,8 +56,8 @@ def connect(
     )
 
 
-def scalar(conn: Connection[Any], sql: str, args: tuple[Any, ...] = ()) -> Any:
-    """First column of the first row (or None)."""
+def scalar(conn: Connection[Any], sql: str, args: tuple[Any, ...] | None = None) -> Any:
+    """First column of the first row (or None). Without args, ``%`` needs no escaping."""
     with conn.cursor() as cur:
         cur.execute(sql, args)
         row = cur.fetchone()
