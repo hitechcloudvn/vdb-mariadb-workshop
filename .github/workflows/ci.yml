@@ -48,12 +48,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: docker compose up -d --wait
-      - name: Collation probe (temporary)
-        if: matrix.lab == '02'
-        run: |
-          docker exec -e MYSQL_PWD=ci-root-pw mdbw-db mariadb -uroot --default-character-set=utf8mb4 -e "
-          SELECT 'vi_ai' c, 'pho' = 'phở' COLLATE utf8mb4_uca1400_vietnamese_ai_ci a, 'bo'='bò' COLLATE utf8mb4_uca1400_vietnamese_ai_ci b, 'nguyen van an'='Nguyễn Văn An' COLLATE utf8mb4_uca1400_vietnamese_ai_ci d, 'nguyên văn an'='Nguyễn Văn An' COLLATE utf8mb4_uca1400_vietnamese_ai_ci e, 'dao'='Đào' COLLATE utf8mb4_uca1400_vietnamese_ai_ci f, STRCMP('Đào' COLLATE utf8mb4_uca1400_vietnamese_ai_ci,'Dũng') g;
-          SELECT 'root_ai' c, 'pho' = 'phở' COLLATE utf8mb4_uca1400_ai_ci a, 'bo'='bò' COLLATE utf8mb4_uca1400_ai_ci b, 'nguyen van an'='Nguyễn Văn An' COLLATE utf8mb4_uca1400_ai_ci d, 'nguyên văn an'='Nguyễn Văn An' COLLATE utf8mb4_uca1400_ai_ci e, 'dao'='Đào' COLLATE utf8mb4_uca1400_ai_ci f, STRCMP('Đào' COLLATE utf8mb4_uca1400_ai_ci,'Dũng') g;"
       - name: Seed, prove the checker fails, apply the reference solution, check
         run: scripts/run-lab.sh ${{ matrix.lab }}
       - if: failure()

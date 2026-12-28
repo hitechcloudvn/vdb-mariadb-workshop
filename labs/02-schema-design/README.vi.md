@@ -13,7 +13,8 @@ Cơ sở dữ liệu `shopvn` gồm các bảng `customers`, `products`, `orders
 
 * mọi bảng dùng InnoDB và có khoá chính;
 * `customers.email` duy nhất; `customers.full_name` và `products.name` dùng
-  `utf8mb4_uca1400_vietnamese_ai_ci` để `nguyen van an` tìm ra `Nguyễn Văn An`;
+  `utf8mb4_uca1400_vietnamese_ai_ci`: sắp xếp đúng thứ tự chữ cái tiếng Việt (`Đào` sau `Dũng`) và so
+  sánh không phân biệt thanh điệu, hoa thường (`NGUYÊN VĂN AN` tìm ra `Nguyễn Văn An`);
 * cột tiền (tên có chứa `price`) dùng kiểu chính xác (`DECIMAL` hoặc số nguyên VND), không dùng `FLOAT`;
 * khoá ngoại `orders.customer_id → customers`, `order_items.order_id → orders`,
   `order_items.product_id → products`;
@@ -30,7 +31,11 @@ Cơ sở dữ liệu `shopvn` gồm các bảng `customers`, `products`, `orders
 ## Thảo luận
 
 * `utf8mb4_uca1400_vietnamese_ai_ci` có từ MariaDB 10.10 (10.11, 11.4 và 11.8 đều dùng được).
-* `_ai_ci` = không phân biệt dấu và hoa thường: tốt cho tìm kiếm, nhưng hãy cân nhắc cột nào cần so
-  khớp chính xác (mã, e-mail — dùng `_bin` nếu cần).
+* Trong collation **tiếng Việt**, `ă â đ ê ô ơ ư` là các chữ cái riêng trong bảng chữ cái, nên `_ai`
+  chỉ bỏ qua dấu thanh: `nguyên` = `Nguyễn`, nhưng `nguyen` ≠ `Nguyễn` và `dao` ≠ `Đào`.
+* Muốn tìm kiếm khi người dùng gõ **không dấu hoàn toàn**, dùng `utf8mb4_uca1400_ai_ci` (collation gốc:
+  `pho` = `phở`, `dao` = `Đào`) cho cột tìm kiếm, hoặc lưu thêm một bản đã bỏ dấu. Cái giá: `Đ` được
+  sắp xếp như `D`.
+* Hãy cân nhắc cột nào cần so khớp chính xác (mã, e-mail — dùng `_bin` nếu cần).
 
 Lời giải tham khảo: [solution/solution.sql](solution/solution.sql).

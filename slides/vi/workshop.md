@@ -109,7 +109,8 @@ GRANT SELECT, SHOW VIEW ON startup.* TO 'mcp_reader'@'%';
 - Đưa **đặc tả** rõ ràng: bảng, khoá, ràng buộc, collation
 - Yêu cầu agent **đề xuất DDL trước**, chưa chạy
 - Soát: kiểu tiền tệ (`DECIMAL`, không `FLOAT`), khoá ngoại, `ON DELETE`, chỉ mục
-- `utf8mb4_uca1400_vietnamese_ai_ci`: `nguyen van an` = `Nguyễn Văn An`
+- `utf8mb4_uca1400_vietnamese_ai_ci`: thứ tự chữ cái tiếng Việt, bỏ qua thanh điệu (`nguyên` = `Nguyễn`)
+- Tìm kiếm không dấu hoàn toàn (`pho` = `phở`): `utf8mb4_uca1400_ai_ci`
 - Bộ kiểm tra tự động là "trọng tài"
 
 → `labs/02-schema-design`
