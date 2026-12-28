@@ -2,6 +2,8 @@
 -- Uses the Sequence engine (bundled with MariaDB) to generate rows.
 DROP DATABASE IF EXISTS perf;
 CREATE DATABASE perf CHARACTER SET utf8mb4 COLLATE utf8mb4_uca1400_vietnamese_ai_ci;
+-- seq_1_to_N (Sequence engine) tables resolve in the current database.
+USE perf;
 CREATE TABLE perf.customers (
   id INT UNSIGNED NOT NULL PRIMARY KEY,
   full_name VARCHAR(120) NOT NULL,
