@@ -1,14 +1,27 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Workshop: AI agent (MCP) và MariaDB: Sáu bài lab thực hành có kiểm tra tự động, slide và hướng dẫn cho người dẫn, hai ngôn ngữ"></p>
 
-# vdb-mariadb-workshop
+# Workshop: AI agent (MCP) và MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-workshop/actions/workflows/ci.yml)
+[English](README.md) · **Tiếng Việt**
 
-Giáo trình workshop **"AI agent (MCP) + MariaDB"** dành cho các startup AI Việt Nam: slide tiếng Việt
-và tiếng Anh, sáu bài lab thực hành có bộ kiểm tra tự động, hướng dẫn cho người dẫn và chương trình.
+Đủ tài liệu để tổ chức một buổi workshop nửa ngày hoặc cả ngày, viết cho các startup AI Việt Nam. Người học biết cách nối agent vào MariaDB an toàn, thiết kế schema, sửa truy vấn chậm, tìm kiếm bằng MariaDB Vector, thêm read replica và khôi phục sau sự cố. Slide, bài lab và hướng dẫn có tiếng Việt và tiếng Anh. Bạn cũng có thể tự học một mình với Docker trên máy.
 
-> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB
-> Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/vdb-mariadb-workshop-vi.pptx), [PDF](docs/presentation/vdb-mariadb-workshop-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Sáu bài lab: Lab 1: agent truy cập an toàn; Lab 2: thiết kế schema; Lab 3: truy vấn chậm; Lab 4: MariaDB Vector; Lab 5: chuẩn bị mở rộng; Lab 6: sao lưu và khôi phục"></p>
+
+<p align="center">
+<img src="docs/presentation/images/shot-slide-title-vi.png" width="32%" alt="Slide mở đầu, bản tiếng Việt">
+<img src="docs/presentation/images/shot-slide-mcp-en.png" width="32%" alt="Lab 1: MCP là gì và vì sao cần cẩn thận (bản tiếng Anh)">
+<img src="docs/presentation/images/shot-slide-index-vi.png" width="32%" alt="Lab 3: quy tắc chỉ mục ghép">
+<img src="docs/presentation/images/shot-slide-vector-en.png" width="32%" alt="Lab 4: truy vấn láng giềng gần nhất (bản tiếng Anh)">
+</p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Nạp dữ liệu → Thực hành → Kiểm tra → Đối chiếu"></p>
 
 ## Các bài lab
 
@@ -45,7 +58,7 @@ Người dẫn: `scripts/run-lab.sh 01` chạy trọn một lab với lời gi�
 
 ## Tài liệu
 
-* Slide (Marp): [tiếng Việt](slides/vi/workshop.md) · [tiếng Anh](slides/en/workshop.md) — bản HTML và
+* Slide (Marp): [tiếng Việt](slides/vi/workshop.md) · [tiếng Anh](slides/en/workshop.md). Bản HTML và
   PDF được đính kèm trong mỗi [release](https://github.com/hitechcloudvn/vdb-mariadb-workshop/releases)
   và được tạo bằng `scripts/build-slides.sh`.
 * [Chương trình (nửa ngày / cả ngày)](docs/agenda.vi.md) · [Chuẩn bị trước](docs/prerequisites.vi.md) ·
@@ -54,11 +67,19 @@ Người dẫn: `scripts/run-lab.sh 01` chạy trọn một lab với lời gi�
 ## Dự án liên quan
 
 * Plugin AI và máy chủ MCP chính thức của MariaDB: <https://github.com/mariadb/ai-plugins>
-* [vdb-mariadb-vector-rag-vi](https://github.com/hitechcloudvn/vdb-mariadb-vector-rag-vi) — bộ khởi tạo RAG tiếng Việt
-* [vdb-mariadb-slow-query-advisor](https://github.com/hitechcloudvn/vdb-mariadb-slow-query-advisor) — công cụ tư vấn chỉ mục chỉ đọc
+* [vdb-mariadb-vector-rag-vi](https://github.com/hitechcloudvn/vdb-mariadb-vector-rag-vi): bộ khởi tạo RAG tiếng Việt
+* [vdb-mariadb-slow-query-advisor](https://github.com/hitechcloudvn/vdb-mariadb-slow-query-advisor): công cụ tư vấn chỉ mục chỉ đọc
 * vDB MariaDB: <https://hitechcloud.vn/vdb-mariadb/> (xem giá hiện hành trên trang sản phẩm)
+
+## CI
+
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-workshop/actions/workflows/ci.yml)
 
 ## Giấy phép
 
-* Nội dung workshop (slide, văn bản lab, hướng dẫn): [CC BY 4.0](LICENSE-CC-BY-4.0.txt) — ghi công "HiTechCloud".
+* Nội dung workshop (slide, văn bản lab, hướng dẫn): [CC BY 4.0](LICENSE-CC-BY-4.0.txt), ghi công "HiTechCloud".
 * Mã (bộ kiểm tra, script, SQL, file compose): [Apache-2.0](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
